@@ -35,6 +35,15 @@ jobs:
             --exclude='LICENSE.txt' \
             --exclude='NOTICE-UPSTREAM.md' \
             --exclude='.github/workflows/royesh-upstream-sync.yml' \
+            --exclude='uhabits-android/build.gradle.kts' \
+            --exclude='uhabits-android/src/main/AndroidManifest.xml' \
+            --exclude='uhabits-android/src/main/res/values/strings.xml' \
+            --exclude='uhabits-android/src/main/res/values-fa-rIR/strings.xml' \
+            --exclude='uhabits-android/src/main/res/values/colors.xml' \
+            --exclude='uhabits-android/src/main/res/values-night/colors.xml' \
+            --exclude='uhabits-android/src/main/res/values/styles.xml' \
+            --exclude='uhabits-android/src/main/java/org/isoron/uhabits/receivers/WidgetReceiver.kt' \
+            --exclude='uhabits-android/src/main/java/org/isoron/uhabits/intents/IntentFactory.kt' \
             /tmp/uhabits/ ./
           test -f gradlew
           test -d uhabits-android
