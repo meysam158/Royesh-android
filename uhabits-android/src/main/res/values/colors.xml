@@ -20,10 +20,10 @@
 
 <resources>
     <array name="lightPalette">
-        <item>#244A3A</item>
-        <item>#35634B</item>
-        <item>#E58A32</item>
-        <item>#C96B2C</item>
+        <item>@color/red_700</item>
+        <item>@color/deep_orange_700</item>
+        <item>@color/orange_700</item>
+        <item>@color/amber_800</item>
         <item>@color/yellow_800</item>
         <item>@color/lime_700</item>
         <item>@color/light_green_600</item>
@@ -88,6 +88,6 @@
         <item>@color/black_aa</item>
     </array>
 
-    <color name="ic_launcher_background">#244A3A</color>
-    <color name="color_background">#F4F0E6</color>
+    <color name="ic_launcher_background">#1976D2</color>
+    <color name="color_background">@color/grey_200</color>
 </resources>

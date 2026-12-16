@@ -18,7 +18,7 @@
   ~ with this program. If not, see <http://www.gnu.org/licenses/>.
   -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="app_name">رویش</string>
+    <string name="app_name">Loop Habit Tracker</string>
     <string name="main_activity_title">عادت‌ها</string>
     <string name="action_settings">تنظیمات</string>
     <string name="edit">ویرایش</string>
@@ -220,15 +220,4 @@
     <string name="pref_midnight_delay_description">تا ساعت ۳ نیمه‌شب برای نمایش یک روز جدید صبر می‌کند. اگر معمولاً بعد از نیمه‌شب می‌خوابید، برای شما می‌تواند مفید باشد. نیازمند راه‌اندازی مجدد برنامه است.</string>
     <string name="select_public_backup_folder">انتخاب پوشهٔ پشتیبان‌گیری عمومی</string>
     <string name="no_public_backup_folder_selected">هیچ پوشه‌ای انتخاب نشده است</string>
-    <string name="categorize">دسته‌بندی</string>
-    <string name="search">جست‌وجو</string>
-    <string name="category">دسته</string>
-    <string name="skip_day">رد کردن روز</string>
-    <string name="pref_animations_title">انیمیشن‌ها</string>
-    <string name="pref_animations_description">نمایش انیمیشن‌های رابط کاربری</string>
-    <string name="checkmark_stack_widget">ویجت علامت انجام</string>
-    <string name="frequency_stack_widget">ویجت تناوب</string>
-    <string name="score_stack_widget">ویجت امتیاز</string>
-    <string name="history_stack_widget">ویجت تاریخچه</string>
-    <string name="streaks_stack_widget">ویجت استمرار</string>
 </resources>
