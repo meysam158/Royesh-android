@@ -90,4 +90,6 @@
 
     <color name="ic_launcher_background">#244A3A</color>
     <color name="color_background">#F4F0E6</color>
+    <color name="royesh_green">#35634B</color>
+    <color name="royesh_orange">#F0A04B</color>
 </resources>
