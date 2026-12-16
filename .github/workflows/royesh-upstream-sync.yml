@@ -1,0 +1,80 @@
+name: Royesh upstream sync and Android build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/royesh-upstream-sync.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: royesh-upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout Royesh
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Fetch upstream Loop source
+        run: |
+          git clone --depth 1 --branch dev https://github.com/iSoron/uhabits.git /tmp/uhabits
+
+      - name: Transfer upstream source and assets
+        run: |
+          rsync -a --delete \
+            --exclude='.git/' \
+            --exclude='README.md' \
+            --exclude='LICENSE.txt' \
+            --exclude='NOTICE-UPSTREAM.md' \
+            --exclude='.github/workflows/royesh-upstream-sync.yml' \
+            /tmp/uhabits/ ./
+          test -f gradlew
+          test -d uhabits-android
+          test -d uhabits-core
+          git status --short
+
+      - name: Commit imported source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Upstream source is already synchronized."
+          else
+            git commit -m "Import Loop Habit Tracker source with GPL attribution"
+            git push origin HEAD:main
+          fi
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build debug APK
+        run: ./gradlew :uhabits-android:assembleDebug --stacktrace
+
+      - name: Run unit tests
+        run: ./gradlew test --stacktrace
+
+      - name: Upload debug APK
+        if: always() && hashFiles('uhabits-android/build/outputs/apk/debug/*.apk') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: royesh-debug-apk
+          path: uhabits-android/build/outputs/apk/debug/*.apk
+          if-no-files-found: warn
+          retention-days: 14
