@@ -21,6 +21,6 @@ class PersianCalendarTest {
 
     @Test
     fun convertsDigitsToPersian() {
-        assertEquals("۱۴۰۵", 1405.toPersianDigits())
+        assertEquals("۱۴۰۵", PersianCalendar.run { 1405.toPersianDigits() })
     }
 }
