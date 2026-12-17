@@ -80,6 +80,15 @@ class GrowthActivity : AppCompatActivity() {
         hero.addView(progress, LinearLayout.LayoutParams(-1, dp(9)).apply { topMargin = dp(14) })
         root.addView(hero)
 
+        root.addView(space(12))
+        val vipEntry = Button(this).apply {
+            text = "⭐ آشنایی با رویش VIP و امکانات حرفه‌ای"
+            setOnClickListener {
+                startActivity(android.content.Intent(this@GrowthActivity, org.isoron.uhabits.activities.monetization.MonetizationActivity::class.java))
+            }
+        }
+        root.addView(vipEntry, LinearLayout.LayoutParams(-1, dp(50)))
+
         root.addView(space(14))
         val stats = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         stats.addView(statCard("عادت‌های فعال", habits.size.toString()), LinearLayout.LayoutParams(0, -2, 1f))

@@ -35,6 +35,12 @@
         android:theme="@style/AppBaseTheme">
 
         <activity
+            android:name=".activities.monetization.MonetizationActivity"
+            android:exported="false"
+            android:parentActivityName=".activities.growth.GrowthActivity"
+            android:label="رویش VIP" />
+
+        <activity
             android:name=".activities.coach.CoachActivity"
             android:exported="false"
             android:parentActivityName=".activities.growth.GrowthActivity"
