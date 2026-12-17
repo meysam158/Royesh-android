@@ -18,6 +18,8 @@
  */
 package org.isoron.uhabits.activities.about
 
+import org.isoron.uhabits.utils.AppLocale
+import android.content.Context
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import org.isoron.uhabits.HabitsApplication
@@ -28,6 +30,10 @@ import org.isoron.uhabits.activities.AndroidThemeSwitcher
  * Display current version, link to Google Play and list of contributors.
  */
 class AboutActivity : AppCompatActivity() {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocale.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val app = application as HabitsApplication

@@ -19,10 +19,10 @@
 
 package org.isoron.uhabits
 
+import org.isoron.uhabits.utils.AppLocale
+import org.isoron.uhabits.utils.PersianCalendar
 import android.app.Application
 import android.content.Context
-import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.os.LocaleListCompat
 import org.isoron.platform.time.computeToday
 import org.isoron.platform.time.setFirstWeekday
 import org.isoron.platform.time.setToday
@@ -39,6 +39,10 @@ import java.io.File
  * The Android application for Loop Habit Tracker.
  */
 class HabitsApplication : Application() {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocale.wrap(newBase))
+    }
+
 
     private lateinit var context: Context
     private lateinit var widgetUpdater: WidgetUpdater
@@ -47,11 +51,7 @@ class HabitsApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        // Royesh opens in Persian on first launch, regardless of the device language.
-        // AppCompat stores this as the app language and still allows a later user change.
-        if (AppCompatDelegate.getApplicationLocales().isEmpty) {
-            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("fa-IR"))
-        }
+        PersianCalendar.enabled = true
         context = this
 
         if (isTestMode()) {

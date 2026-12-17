@@ -19,6 +19,7 @@
 
 package org.isoron.uhabits.activities.habits.list.views
 
+import org.isoron.uhabits.utils.AppFonts
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -48,8 +49,6 @@ data class NumberButtonState(
     val notes: String
 )
 
-private val BOLD_TYPEFACE = Typeface.create("sans-serif-condensed", Typeface.BOLD)
-private val NORMAL_TYPEFACE = Typeface.create("sans-serif-condensed", Typeface.NORMAL)
 
 fun Double.toShortString(): String = when {
     this >= 1e9 -> String.format("%.1fG", this / 1e9)
@@ -108,6 +107,8 @@ class NumberButtonView(
     }
 
     private inner class Drawer(context: Context) {
+        private val BOLD_TYPEFACE = AppFonts.bold(context)
+        private val NORMAL_TYPEFACE = AppFonts.regular(context)
 
         private val em: Float
         private val rect: RectF = RectF()

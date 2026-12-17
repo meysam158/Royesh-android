@@ -18,6 +18,8 @@
  */
 package org.isoron.uhabits.activities.habits.show
 
+import org.isoron.uhabits.utils.AppLocale
+import android.content.Context
 import android.content.ContentUris
 import android.os.Bundle
 import android.view.HapticFeedbackConstants
@@ -59,6 +61,10 @@ import org.isoron.uhabits.utils.showSendFileScreen
 import org.isoron.uhabits.widgets.WidgetUpdater
 
 class ShowHabitActivity : AppCompatActivity(), CommandRunner.Listener {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocale.wrap(newBase))
+    }
+
 
     private lateinit var commandRunner: CommandRunner
     private lateinit var menu: ShowHabitMenu

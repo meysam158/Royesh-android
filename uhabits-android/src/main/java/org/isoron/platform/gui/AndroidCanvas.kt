@@ -19,6 +19,7 @@
 
 package org.isoron.platform.gui
 
+import org.isoron.uhabits.utils.AppFonts
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Paint
@@ -122,8 +123,8 @@ class AndroidCanvas : Canvas {
 
     override fun setFont(font: Font) {
         textPaint.typeface = when (font) {
-            Font.REGULAR -> Typeface.DEFAULT
-            Font.BOLD -> Typeface.DEFAULT_BOLD
+            Font.REGULAR -> AppFonts.regular(context)
+            Font.BOLD -> AppFonts.bold(context)
             Font.FONT_AWESOME -> getFontAwesome(context)
         }
         updateMHeight()

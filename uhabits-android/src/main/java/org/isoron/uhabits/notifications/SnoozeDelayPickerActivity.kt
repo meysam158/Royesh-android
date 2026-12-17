@@ -18,6 +18,8 @@
  */
 package org.isoron.uhabits.notifications
 
+import org.isoron.uhabits.utils.AppLocale
+import android.content.Context
 import android.app.AlertDialog
 import android.content.ContentUris
 import android.os.Bundle
@@ -40,6 +42,10 @@ import org.isoron.uhabits.utils.SystemUtils
 import java.util.Calendar
 
 class SnoozeDelayPickerActivity : FragmentActivity(), OnItemClickListener {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocale.wrap(newBase))
+    }
+
     private var habit: Habit? = null
     private var reminderController: ReminderController? = null
     private var dialog: AlertDialog? = null

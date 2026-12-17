@@ -18,6 +18,7 @@
  */
 package org.isoron.uhabits.activities.common.views
 
+import org.isoron.uhabits.utils.AppFonts
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
@@ -214,6 +215,7 @@ class StreakChart : View {
 
     private fun initPaints() {
         paint = Paint()
+        paint!!.typeface = AppFonts.regular(context)
         paint!!.textAlign = Paint.Align.CENTER
         paint!!.isAntiAlias = true
     }

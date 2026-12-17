@@ -18,6 +18,7 @@
  */
 package org.isoron.uhabits.activities.common.views
 
+import org.isoron.uhabits.utils.AppFonts
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -198,6 +199,7 @@ class RingView : View {
 
     private fun init() {
         pRing = TextPaint()
+        pRing!!.typeface = AppFonts.regular(context)
         pRing!!.isAntiAlias = true
         pRing!!.color = color
         pRing!!.textAlign = Paint.Align.CENTER

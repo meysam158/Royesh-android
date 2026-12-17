@@ -19,6 +19,7 @@
 
 package org.isoron.uhabits.activities.habits.list.views
 
+import org.isoron.uhabits.utils.AppFonts
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
@@ -116,7 +117,7 @@ class HeaderView(
             isAntiAlias = true
             textSize = dim(R.dimen.tinyTextSize)
             textAlign = Paint.Align.CENTER
-            typeface = Typeface.DEFAULT_BOLD
+            typeface = AppFonts.bold(context)
             color = sres.getColor(R.attr.contrast60)
         }
 

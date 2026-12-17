@@ -19,6 +19,8 @@
 
 package org.isoron.uhabits.widgets.activities
 
+import org.isoron.uhabits.utils.AppLocale
+import android.content.Context
 import android.app.Activity
 import android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID
 import android.appwidget.AppWidgetManager.INVALID_APPWIDGET_ID
@@ -35,6 +37,10 @@ import org.isoron.uhabits.core.preferences.WidgetPreferences
 import org.isoron.uhabits.widgets.WidgetUpdater
 
 class BooleanHabitPickerDialog : HabitPickerDialog() {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocale.wrap(newBase))
+    }
+
     override fun shouldHideNumerical() = true
     override fun getEmptyMessage() = R.string.no_boolean_habits
 }

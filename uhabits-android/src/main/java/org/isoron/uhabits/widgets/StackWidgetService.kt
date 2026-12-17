@@ -18,6 +18,7 @@
  */
 package org.isoron.uhabits.widgets
 
+import org.isoron.uhabits.utils.AppLocale
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
@@ -39,6 +40,10 @@ import org.isoron.uhabits.intents.PendingIntentFactory
 import org.isoron.uhabits.utils.InterfaceUtils.dpToPixels
 
 class StackWidgetService : RemoteViewsService() {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocale.wrap(newBase))
+    }
+
     override fun onGetViewFactory(intent: Intent): RemoteViewsFactory {
         return StackRemoteViewsFactory(this.applicationContext, intent)
     }
