@@ -240,4 +240,10 @@
     <string name="pref_midnight_delay_description">Wait until 3:00 AM to show a new day. Useful if you typically go to sleep after midnight. Requires app restart.</string>
     <string name="pref_animations_title">Disable animations</string>
     <string name="pref_animations_description">Disable confetti animation after adding a checkmark.</string>
+    <string name="dev_category">Development</string>
+    <string name="dev_enable_mode">Enable developer mode</string>
+    <string name="dev_sync_server">Sync server</string>
+    <string name="dev_sync_key">Sync key</string>
+    <string name="dev_encryption_key">Encryption key</string>
+    <string name="widget_draw_error">Error drawing widget</string>
 </resources>

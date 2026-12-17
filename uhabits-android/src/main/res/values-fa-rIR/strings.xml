@@ -121,7 +121,7 @@
     <string name="habits_imported">عادت‌ها با موفقیت وارد شدند.</string>
     <string name="import_data">وارد کردن دیتا</string>
     <string name="export_full_backup">پشتیبان‌گیری کامل</string>
-    <string name="import_data_summary">علاوه بر پشتیبان کامل تهیه شده توسط این برنامه، از پرونده‌های تولید شده توسط Tickmate، HabitbBull و یا Rewire هم پشتیبانی می‌شود. برای اطلاعات بیشتر سوالات متداول را ببینید.</string>
+    <string name="import_data_summary">علاوه بر پشتیبان کامل تهیه شده توسط این برنامه، از پرونده‌های تولید شده توسط Tickmate، HabitBull و یا Rewire هم پشتیبانی می‌شود. برای اطلاعات بیشتر سوالات متداول را ببینید.</string>
     <string name="export_as_csv_summary">پرونده‌ای تولید می‌کند که می‌توان توسط برنامه‌های صفحه گسترده مانند Microsoft Excel و یا OpenOffice Calc بازشان کرد. این پرونده قابلیت وارد کردن مجدد به این برنامه را ندارد.</string>
     <string name="export_full_backup_summary">پرونده‌ای تولید می‌کند که شامل تمام اطلاعات شما است. این پرونده قابل بازیابی توسط این برنامه می‌باشد.</string>
     <string name="bug_report_failed">خطایی در تولید گزارش مشکلات بوجود آمد.</string>
@@ -198,7 +198,7 @@
     <string name="x_times_per_y_days">%d بار در هر %d روز</string>
     <string name="yes_or_no_short_example">مثلاً ورزش کنید</string>
     <string name="color">رنگ</string>
-    <string name="example_target">مثلاً 15</string>
+    <string name="example_target">مثلاً ۱۵</string>
     <string name="measurable_short_example">مثلاً دویدن</string>
     <string name="measurable_question_example">مثلاً امروز چند کیلومتر دویدید؟</string>
     <string name="measurable_units_example">مثلاً کیلومتر</string>
@@ -238,4 +238,18 @@
         <item>@string/hint_landscape</item>
     </string-array>
 
+    <string name="dev_category">توسعه</string>
+    <string name="dev_enable_mode">فعال‌سازی حالت توسعه‌دهنده</string>
+    <string name="dev_sync_server">سرور همگام‌سازی</string>
+    <string name="dev_sync_key">کلید همگام‌سازی</string>
+    <string name="dev_encryption_key">کلید رمزنگاری</string>
+    <string name="widget_draw_error">خطا در نمایش ابزارک</string>
+    <string-array name="widget_opacity_entries">
+        <item>۱۰۰٪</item>
+        <item>۸۰٪</item>
+        <item>۶۰٪</item>
+        <item>۴۰٪</item>
+        <item>۲۰٪</item>
+        <item>۰٪</item>
+    </string-array>
 </resources>
