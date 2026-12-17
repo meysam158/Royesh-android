@@ -1,4 +1,4 @@
-# Royesh Iran-first monetization
+# Vakht Iran-first monetization
 
 ## Product rules
 - Core habit tracking, reminders, Growth Center, and basic offline coach remain free.
@@ -9,9 +9,9 @@
 
 ## Store products
 Register the same product identifiers in both store consoles:
-- `royesh_vip_monthly`
-- `royesh_vip_quarterly`
-- `royesh_vip_yearly`
+- `vakht_vip_monthly`
+- `vakht_vip_quarterly`
+- `vakht_vip_yearly`
 
 Prices must be queried from the active store at runtime, not hardcoded in Toman.
 
@@ -29,7 +29,7 @@ Prices must be queried from the active store at runtime, not hardcoded in Toman.
 - The app remains usable when ads are unavailable or the network is offline.
 
 ## Publisher setup required
-1. Create Royesh in Cafe Bazaar and Myket developer consoles.
+1. Create Vakht in Cafe Bazaar and Myket developer consoles.
 2. Register all three subscription products in both stores with matching IDs, terms, and prices.
 3. Supply the Bazaar and Myket RSA public keys through local Gradle properties or CI secrets. Never commit private signing keys.
 4. Create an ad-network publisher account and provide app/placement IDs.
