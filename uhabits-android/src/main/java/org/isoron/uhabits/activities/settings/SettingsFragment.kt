@@ -136,6 +136,10 @@ class SettingsFragment : PreferenceFragmentCompat(), OnSharedPreferenceChangeLis
                 startActivity(intent)
                 return true
             }
+            "help" -> {
+                org.isoron.uhabits.utils.showHelpDialog(requireContext())
+                return true
+            }
             "rateApp" -> {
                 val intent = Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.playStoreURL)))
                 activity?.startActivitySafely(intent)
