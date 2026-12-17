@@ -55,7 +55,7 @@ android {
         versionName = "1.0.0"
         minSdk = 28
         targetSdk = 36
-        applicationId = "ir.royesh.app"
+        applicationId = "ir.vakht.app"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
