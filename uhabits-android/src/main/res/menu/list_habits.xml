@@ -8,13 +8,10 @@
   ~ Free Software Foundation, either version 3 of the License, or (at your
   ~ option) any later version.
   ~
-  ~ Loop Habit Tracker is distributed in the hope that it will be useful, but
-  ~ WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
-  ~ or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+  ~ This program is distributed in the hope that it will be useful, but WITHOUT
+  ~ ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  ~ FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
   ~ more details.
-  ~
-  ~ You should have received a copy of the GNU General Public License along
-  ~ with this program. If not, see <http://www.gnu.org/licenses/>.
   -->
 
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
@@ -59,19 +56,15 @@
                         <item
                             android:id="@+id/actionSortManual"
                             android:title="@string/manually"/>
-
                         <item
                             android:id="@+id/actionSortName"
                             android:title="@string/by_name"/>
-
                         <item
                             android:id="@+id/actionSortColor"
                             android:title="@string/by_color"/>
-
                         <item
                             android:id="@+id/actionSortScore"
                             android:title="@string/by_score"/>
-
                         <item
                             android:id="@+id/actionSortStatus"
                             android:title="@string/by_status"/>
@@ -84,11 +77,18 @@
             </menu>
         </item>
 
+        <!-- Keep the two new core destinations visible on the home toolbar. -->
         <item
             android:id="@+id/actionGrowth"
             android:orderInCategory="40"
-            android:title="@string/growth_title"
-            app:showAsAction="never" />
+            android:title="رشد"
+            app:showAsAction="always|withText" />
+
+        <item
+            android:id="@+id/actionCoach"
+            android:orderInCategory="45"
+            android:title="مربی"
+            app:showAsAction="always|withText" />
 
         <item
             android:id="@+id/actionToggleNightMode"
@@ -116,5 +116,4 @@
             android:title="@string/about"
             app:showAsAction="never"/>
     </group>
-
 </menu>
