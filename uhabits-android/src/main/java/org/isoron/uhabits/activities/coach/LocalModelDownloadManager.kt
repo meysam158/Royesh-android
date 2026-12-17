@@ -113,7 +113,11 @@ class LocalModelDownloadManager(context: Context) {
     private fun parseTotalBytes(contentRange: String?): Long? =
         contentRange?.substringAfterLast('/')?.toLongOrNull()?.takeIf { it > 0L }
 
-    private fun sha256(file: File): String {
+    private fun sha256(file: File): String = LocalModelIntegrity.sha256(file)
+}
+
+internal object LocalModelIntegrity {
+    fun sha256(file: File): String {
         val digest = MessageDigest.getInstance("SHA-256")
         file.inputStream().buffered().use { input ->
             val buffer = ByteArray(DEFAULT_BUFFER_SIZE * 4)
