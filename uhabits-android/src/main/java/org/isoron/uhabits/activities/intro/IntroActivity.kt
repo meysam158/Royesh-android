@@ -1,11 +1,11 @@
-/*
+/* 
  * Copyright (C) 2016-2025 Álinson Santos Xavier <git@axavier.org>
  *
  * This file is part of Loop Habit Tracker.
  *
  * Loop Habit Tracker is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by the
- * Free Software Foundation, either version 3 of the License, or (at your
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or (at your
  * option) any later version.
  *
  * Loop Habit Tracker is distributed in the hope that it will be useful, but
@@ -19,8 +19,6 @@
 
 package org.isoron.uhabits.activities.intro
 
-import org.isoron.uhabits.utils.AppLocale
-import android.content.Context
 import android.graphics.Color
 import android.os.Bundle
 import androidx.fragment.app.Fragment
@@ -30,14 +28,10 @@ import org.isoron.uhabits.R
 
 /**
  * Activity that introduces the app to the user, shown only after the app is
- * launched for the first time.
+ * launched for the first time. The Application context already applies Royesh
+ * locale, so this activity must not wrap it a second time.
  */
 class IntroActivity : AppIntro2() {
-    override fun attachBaseContext(newBase: Context) {
-        super.attachBaseContext(AppLocale.wrap(newBase))
-    }
-
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         showStatusBar(false)
