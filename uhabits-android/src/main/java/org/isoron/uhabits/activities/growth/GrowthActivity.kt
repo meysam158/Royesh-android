@@ -98,7 +98,7 @@ class GrowthActivity : AppCompatActivity() {
         goalCard.addView(label("امروز " + completedToday.coerceAtMost(dailyGoal) + " از " + dailyGoal + " عادت هدف‌گذاری‌شده را انجام داده‌ای.", 13, false, mutedText()))
         val goalProgress = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
             max = dailyGoal
-            progress = completedToday.coerceAtMost(dailyGoal)
+            this.progress = completedToday.coerceAtMost(dailyGoal)
             progressTintList = android.content.res.ColorStateList.valueOf(orange)
         }
         goalCard.addView(goalProgress, LinearLayout.LayoutParams(-1, dp(8)).apply { topMargin = dp(10) })
