@@ -148,6 +148,13 @@ class GrowthActivity : AppCompatActivity() {
             else -> "تا اینجا " + completedToday + " عادت را انجام داده‌ای. روی یک مورد باقی‌مانده تمرکز کن."
         }
         coachCard.addView(label(coachMessage, 14, false, mutedText()))
+        val openCoach = Button(this).apply {
+            text = "گفت‌وگو با مربی هوشمند"
+            setOnClickListener {
+                startActivity(android.content.Intent(this@GrowthActivity, org.isoron.uhabits.activities.coach.CoachActivity::class.java))
+            }
+        }
+        coachCard.addView(openCoach, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(10) })
         root.addView(coachCard)
 
         root.addView(space(14))
