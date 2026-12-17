@@ -10,6 +10,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.NumberPicker
 import android.widget.ProgressBar
 import android.widget.ScrollView
 import android.widget.TextView
@@ -87,6 +88,42 @@ class GrowthActivity : AppCompatActivity() {
         stats.addView(spaceHorizontal(9))
         stats.addView(statCard("امتیاز ۳۰ روز", xp.toString()), LinearLayout.LayoutParams(0, -2, 1f))
         root.addView(stats)
+
+        root.addView(space(14))
+        val goalPrefs = getSharedPreferences("ro_yesh_growth", MODE_PRIVATE)
+        val maxDailyGoal = habits.size.coerceAtLeast(1)
+        val dailyGoal = goalPrefs.getInt("daily_goal_count", minOf(3, maxDailyGoal)).coerceIn(1, maxDailyGoal)
+        val goalCard = card()
+        goalCard.addView(label("هدف روزانه", 19, true, primaryText()))
+        goalCard.addView(label("امروز " + completedToday.coerceAtMost(dailyGoal) + " از " + dailyGoal + " عادت هدف‌گذاری‌شده را انجام داده‌ای.", 13, false, mutedText()))
+        val goalProgress = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
+            max = dailyGoal
+            progress = completedToday.coerceAtMost(dailyGoal)
+            progressTintList = android.content.res.ColorStateList.valueOf(orange)
+        }
+        goalCard.addView(goalProgress, LinearLayout.LayoutParams(-1, dp(8)).apply { topMargin = dp(10) })
+        val goalButton = Button(this).apply {
+            text = "تنظیم هدف روزانه"
+            setOnClickListener {
+                val picker = NumberPicker(this@GrowthActivity).apply {
+                    minValue = 1
+                    maxValue = maxDailyGoal
+                    value = dailyGoal
+                    wrapSelectorWheel = false
+                }
+                AlertDialog.Builder(this@GrowthActivity)
+                    .setTitle("چند عادت را در روز هدف بگیری؟")
+                    .setView(picker)
+                    .setPositiveButton("ذخیره") { _, _ ->
+                        goalPrefs.edit().putInt("daily_goal_count", picker.value).apply()
+                        render()
+                    }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+            }
+        }
+        goalCard.addView(goalButton, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(8) })
+        root.addView(goalCard)
 
         root.addView(space(14))
         val levelCard = card()
