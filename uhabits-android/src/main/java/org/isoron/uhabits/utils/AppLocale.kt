@@ -3,6 +3,7 @@ package org.isoron.uhabits.utils
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Typeface
+import android.util.Log
 import org.isoron.uhabits.R
 import java.util.Locale
 
@@ -10,15 +11,19 @@ import java.util.Locale
 object AppLocale {
     fun wrap(base: Context): Context {
         val locale = Locale("fa", "IR")
-        Locale.setDefault(locale)
-
-        // Preserve the device configuration (density, font scale, night mode,
-        // screen size, etc.) and override only the app locale.
-        val config = Configuration(base.resources.configuration).apply {
-            setLocale(locale)
-            setLayoutDirection(locale)
+        return try {
+            val config = Configuration(base.resources.configuration).apply {
+                setLocale(locale)
+                setLayoutDirection(locale)
+            }
+            val localized = base.createConfigurationContext(config)
+            Locale.setDefault(locale)
+            localized
+        } catch (error: RuntimeException) {
+            // Locale setup must never prevent the application from starting.
+            Log.e("RoyeshLocale", "Could not apply Persian app locale; using device configuration", error)
+            base
         }
-        return base.createConfigurationContext(config)
     }
 }
 
