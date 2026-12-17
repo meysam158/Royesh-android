@@ -19,6 +19,7 @@
 
 package org.isoron.platform.time
 
+import org.isoron.uhabits.utils.PersianCalendar
 import kotlin.math.ceil
 
 private var currentToday: LocalDate? = null
@@ -102,6 +103,14 @@ data class LocalDate(val daysSince2000: Int) : Comparable<LocalDate> {
         }
 
     val monthLength: Int
+        get() = if (PersianCalendar.enabled) {
+            val start = startOfMonth()
+            start.daysUntil(start.plus(32).startOfMonth())
+        } else {
+            gregorianMonthLength
+        }
+
+    private val gregorianMonthLength: Int
         get() = when (month) {
             4, 6, 9, 11 -> 30
             2 -> if (isLeapYear(year)) 29 else 28
@@ -171,14 +180,47 @@ data class LocalDate(val daysSince2000: Int) : Comparable<LocalDate> {
         return minus(delta)
     }
 
-    fun startOfMonth(): LocalDate = LocalDate(year, month, 1)
+    private val persian
+        get() = PersianCalendar.fromGregorian(year, month, day)
+
+    val displayMonth: Int
+        get() = if (PersianCalendar.enabled) persian.month else month
+
+    val displayYear: Int
+        get() = if (PersianCalendar.enabled) persian.year else year
+
+    val yearText: String
+        get() = localizedDigits(displayYear)
+
+    val dayText: String
+        get() = localizedDigits(if (PersianCalendar.enabled) persian.day else day)
+
+    private fun localizedDigits(value: Int): String =
+        if (PersianCalendar.enabled) {
+            PersianCalendar.run { value.toPersianDigits() }
+        } else {
+            value.toString()
+        }
+
+    fun startOfMonth(): LocalDate =
+        if (PersianCalendar.enabled) minus(persian.day - 1) else LocalDate(year, month, 1)
 
     fun startOfQuarter(): LocalDate {
+        if (PersianCalendar.enabled) {
+            var start = startOfMonth()
+            while ((start.displayMonth - 1) % 3 != 0) start = start.minus(1).startOfMonth()
+            return start
+        }
         val quarterMonth = ((month - 1) / 3) * 3 + 1
         return LocalDate(year, quarterMonth, 1)
     }
 
-    fun startOfYear(): LocalDate = LocalDate(year, 1, 1)
+    fun startOfYear(): LocalDate {
+        if (!PersianCalendar.enabled) return LocalDate(year, 1, 1)
+        var start = startOfMonth()
+        while (start.displayMonth != 1) start = start.minus(1).startOfMonth()
+        return start
+    }
 
     fun toCSVString(): String {
         val y = year.toString().padStart(4, '0')

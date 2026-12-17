@@ -18,6 +18,7 @@
  */
 package org.isoron.uhabits.activities.common.views
 
+import org.isoron.uhabits.utils.PersianCalendar
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -191,9 +192,9 @@ class FrequencyChart : ScrollableChart {
             rect.centerY() - 0.1f * em,
             pText!!
         )
-        if (date.month == 2) {
+        if (date.displayMonth == (if (PersianCalendar.enabled) 1 else 2)) {
             canvas.drawText(
-                date.year.toString(),
+                date.yearText,
                 rect.centerX(),
                 rect.centerY() + 0.9f * em,
                 pText!!
@@ -284,6 +285,12 @@ class FrequencyChart : ScrollableChart {
     }
 
     private fun stepMonth(date: LocalDate, months: Int): LocalDate {
+        if (PersianCalendar.enabled) {
+            var result = date.startOfMonth()
+            repeat(-months) { result = result.minus(1).startOfMonth() }
+            repeat(months) { result = result.plus(32).startOfMonth() }
+            return result
+        }
         var y = date.year
         var m = date.month + months
         while (m < 1) { m += 12; y -= 1 }

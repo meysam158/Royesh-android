@@ -19,6 +19,7 @@
 
 package org.isoron.platform.time
 
+import org.isoron.uhabits.utils.PersianCalendar
 import java.text.DateFormat
 import java.util.Calendar.DAY_OF_MONTH
 import java.util.Calendar.DAY_OF_WEEK
@@ -54,6 +55,7 @@ actual fun getFirstWeekdayNumberAccordingToLocale(): Int {
 
 class JavaLocalDateFormatter(private val locale: Locale) : LocalDateFormatter {
     override fun shortMonthName(date: LocalDate): String {
+        if (PersianCalendar.enabled) return PersianCalendar.monthNames[date.displayMonth - 1]
         val cal = date.toGregorianCalendar()
         val longName = cal.getDisplayName(MONTH, LONG, locale)
         val shortName = cal.getDisplayName(MONTH, SHORT, locale)
@@ -91,11 +93,15 @@ class JavaLocalDateFormatter(private val locale: Locale) : LocalDateFormatter {
     }
 
     override fun longMonthName(date: LocalDate): String {
+        if (PersianCalendar.enabled) return PersianCalendar.monthNames[date.displayMonth - 1]
         val cal = date.toGregorianCalendar()
         return cal.getDisplayName(MONTH, LONG, locale)
     }
 
     fun longFormat(date: LocalDate): String {
+        if (PersianCalendar.enabled) {
+            return "${date.dayText} ${longMonthName(date)} ${date.yearText}"
+        }
         val df = DateFormat.getDateInstance(DateFormat.MEDIUM, locale)
         df.timeZone = TimeZone.getTimeZone("UTC")
         return df.format(date.toGregorianCalendar().time)

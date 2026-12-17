@@ -195,13 +195,13 @@ class ScoreChart : ScrollableChart {
 
     private fun drawFooter(canvas: Canvas?, rect: RectF?, date: LocalDate) {
         val df = dateFormatter ?: return
-        val yearText = date.year.toString()
+        val yearText = date.yearText
         val monthText = df.shortMonthName(date)
-        val dayText = date.day.toString()
+        val dayText = date.dayText
         val text: String
         var shouldPrintYear = true
         if (yearText == previousYearText) shouldPrintYear = false
-        if (bucketSize >= 365 && date.year % 2 != 0) shouldPrintYear = false
+        if (bucketSize >= 365 && date.displayYear % 2 != 0) shouldPrintYear = false
         if (skipYear > 0) {
             skipYear--
             shouldPrintYear = false

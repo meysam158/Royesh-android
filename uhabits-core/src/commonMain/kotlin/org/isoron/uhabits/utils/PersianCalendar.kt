@@ -15,6 +15,14 @@ data class PersianDate(val year: Int, val month: Int, val day: Int)
  * The conversion follows the break-year method used by the jalaali-js algorithm.
  */
 object PersianCalendar {
+    /** When true, month, quarter and year boundaries and labels follow the Jalali calendar. */
+    var enabled = false
+
+    val monthNames = listOf(
+        "فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
+        "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"
+    )
+
     private val breaks = intArrayOf(
         -61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181,
         1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178

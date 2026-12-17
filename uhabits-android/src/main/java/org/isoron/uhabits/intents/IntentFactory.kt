@@ -46,7 +46,7 @@ class IntentFactory() {
         buildViewIntent(context.getString(R.string.playStoreURL))
 
     fun sendFeedback(context: Context) =
-        buildSendToIntent(context.getString(R.string.feedbackURL))
+        buildViewIntent(context.getString(R.string.feedbackURL))
 
     fun privacyPolicy(context: Context) =
         buildViewIntent(context.getString(R.string.privacyPolicyURL))

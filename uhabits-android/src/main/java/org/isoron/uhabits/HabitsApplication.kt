@@ -19,6 +19,7 @@
 
 package org.isoron.uhabits
 
+import org.isoron.uhabits.utils.PersianCalendar
 import android.app.Application
 import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate
@@ -47,6 +48,7 @@ class HabitsApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        PersianCalendar.enabled = true
         // Royesh opens in Persian on first launch, regardless of the device language.
         // AppCompat stores this as the app language and still allows a later user change.
         if (AppCompatDelegate.getApplicationLocales().isEmpty) {
