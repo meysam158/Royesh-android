@@ -19,7 +19,7 @@
 
 package org.isoron.uhabits.activities.habits.list
 
-import android.content.Context
+import android.content.Context\nimport android.content.Intent
 import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
@@ -118,7 +118,7 @@ class ListHabitsMenu(
 
     fun onItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.actionToggleNightMode -> {
+            R.id.actionGrowth -> {\n                activity.startActivity(Intent(activity, org.isoron.uhabits.activities.growth.GrowthActivity::class.java))\n                return true\n            }\n\n            R.id.actionToggleNightMode -> {
                 behavior.onToggleNightMode()
                 return true
             }
