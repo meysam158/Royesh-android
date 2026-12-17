@@ -11,8 +11,13 @@ object AppLocale {
     fun wrap(base: Context): Context {
         val locale = Locale("fa", "IR")
         Locale.setDefault(locale)
-        val config = Configuration()
-        config.setLocale(locale)
+
+        // Preserve the device configuration (density, font scale, night mode,
+        // screen size, etc.) and override only the app locale.
+        val config = Configuration(base.resources.configuration).apply {
+            setLocale(locale)
+            setLayoutDirection(locale)
+        }
         return base.createConfigurationContext(config)
     }
 }
