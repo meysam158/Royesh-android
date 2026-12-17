@@ -16,6 +16,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import org.isoron.platform.time.getToday
+import org.isoron.platform.time.LocalDate
 import org.isoron.uhabits.HabitsApplication
 import org.isoron.uhabits.R
 
@@ -114,18 +115,42 @@ class GrowthActivity : AppCompatActivity() {
 
         root.addView(space(14))
         val challengeCard = card()
-        val activeDays = (0 until 7).count { offset ->
-            val date = today.plus(-offset)
+        val challengePrefs = getSharedPreferences("ro_yesh_growth", MODE_PRIVATE)
+        val savedStartDay = challengePrefs.getInt("challenge_start_day", today.daysSince2000)
+        val challengeStart = if (savedStartDay <= today.daysSince2000) LocalDate(savedStartDay) else today
+        val challengeDuration = challengePrefs.getInt("challenge_duration", 7).coerceIn(7, 14, 30)
+        val elapsedDays = challengeStart.daysUntil(today).coerceAtLeast(0)
+        val daysInChallenge = (elapsedDays + 1).coerceAtMost(challengeDuration)
+        val activeDays = (0 until daysInChallenge).count { offset ->
+            val date = challengeStart.plus(offset)
             habits.any { it.isCompletedOn(date) }
         }
-        challengeCard.addView(label("چالش استمرار ۷ روزه", 19, true, primaryText()))
-        challengeCard.addView(label(activeDays.toString() + " روز از ۷ روز اخیر حداقل یک قدم برداشته‌ای.", 13, false, mutedText()))
+        challengeCard.addView(label("چالش استمرار " + challengeDuration + " روزه", 19, true, primaryText()))
+        challengeCard.addView(label(activeDays.toString() + " روز فعال از " + challengeDuration + " روز؛ روز " + daysInChallenge + " از مسیر", 13, false, mutedText()))
         val challengeProgress = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
-            max = 7
+            max = challengeDuration
             this.progress = activeDays
             progressTintList = android.content.res.ColorStateList.valueOf(orange)
         }
         challengeCard.addView(challengeProgress, LinearLayout.LayoutParams(-1, dp(8)).apply { topMargin = dp(10) })
+        val challengeButton = Button(this).apply {
+            text = "انتخاب چالش ۷، ۱۴ یا ۳۰ روزه"
+            setOnClickListener {
+                AlertDialog.Builder(this@GrowthActivity)
+                    .setTitle("مدت چالش جدید")
+                    .setItems(arrayOf("۷ روز", "۱۴ روز", "۳۰ روز")) { _, which ->
+                        val duration = listOf(7, 14, 30)[which]
+                        challengePrefs.edit()
+                            .putInt("challenge_duration", duration)
+                            .putInt("challenge_start_day", today.daysSince2000)
+                            .apply()
+                        render()
+                    }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+            }
+        }
+        challengeCard.addView(challengeButton, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(8) })
         root.addView(challengeCard)
 
         root.addView(space(14))
