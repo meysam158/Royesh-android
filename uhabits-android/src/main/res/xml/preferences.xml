@@ -165,12 +165,9 @@
             android:title="@string/links">
 
         <Preference
+                android:key="help"
                 android:title="@string/help"
-                app:iconSpaceReserved="false">
-            <intent
-                    android:action="android.intent.action.VIEW"
-                    android:data="@string/helpURL" />
-        </Preference>
+                app:iconSpaceReserved="false" />
 
         <Preference
                 android:key="rateApp"
