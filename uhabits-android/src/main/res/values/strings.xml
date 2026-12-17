@@ -66,11 +66,11 @@
     <string name="check">Check</string>
     <string name="snooze">Later</string>
     <string name="intro_title_1">Welcome</string>
-    <string name="intro_description_1">Loop Habit Tracker helps you create and maintain good habits.</string>
-    <string name="intro_title_2">Create some new habits</string>
-    <string name="intro_description_2">Every day, after performing your habit, put a checkmark on the app.</string>
-    <string name="intro_title_4">Track your progress</string>
-    <string name="intro_description_4">Detailed graphs show you how your habits improved over time.</string>
+    <string name="intro_description_1">Royesh helps you build meaningful habits, stay consistent, and become a little better every day.</string>
+    <string name="intro_title_2">Create habits that matter</string>
+    <string name="intro_description_2">Choose a schedule that fits your life and record each completed habit.</string>
+    <string name="intro_title_4">See your growth</string>
+    <string name="intro_description_4">Clear reports and charts help you understand your consistency and progress over time.</string>
     <string name="interval_15_minutes">15 minutes</string>
     <string name="interval_30_minutes">30 minutes</string>
     <string name="interval_1_hour">1 hour</string>
