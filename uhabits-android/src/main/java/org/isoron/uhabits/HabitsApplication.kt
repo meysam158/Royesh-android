@@ -22,7 +22,11 @@ package org.isoron.uhabits
 import org.isoron.uhabits.utils.AppLocale
 import org.isoron.uhabits.utils.PersianCalendar
 import android.app.Application
+import android.content.ContentValues
 import android.content.Context
+import android.os.Build
+import android.provider.MediaStore
+import android.util.Log
 import org.isoron.platform.time.computeToday
 import org.isoron.platform.time.setFirstWeekday
 import org.isoron.platform.time.setToday
@@ -40,7 +44,34 @@ import java.io.File
  */
 class HabitsApplication : Application() {
     override fun attachBaseContext(newBase: Context) {
+        installCrashLog(newBase)
         super.attachBaseContext(AppLocale.wrap(newBase))
+    }
+
+    /** Writes any crash to Download/royesh-crash-*.txt (Android 10+). */
+    private fun installCrashLog(base: Context) {
+        val previous = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { thread, error ->
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    val values = ContentValues().apply {
+                        put(MediaStore.MediaColumns.DISPLAY_NAME, "royesh-crash-${System.currentTimeMillis()}.txt")
+                        put(MediaStore.MediaColumns.MIME_TYPE, "text/plain")
+                    }
+                    val resolver = base.contentResolver
+                    resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)?.let { uri ->
+                        resolver.openOutputStream(uri)?.use {
+                            val report = "Android ${Build.VERSION.SDK_INT} ${Build.MODEL}\n" +
+                                Log.getStackTraceString(error)
+                            it.write(report.toByteArray())
+                        }
+                    }
+                }
+            } catch (e: Exception) {
+                Log.e("RoyeshCrash", "Could not write crash log", e)
+            }
+            previous?.uncaughtException(thread, error)
+        }
     }
 
 
