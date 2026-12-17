@@ -44,6 +44,9 @@ jobs:
             --exclude='uhabits-android/src/main/res/values/styles.xml' \
             --exclude='uhabits-android/src/main/java/org/isoron/uhabits/receivers/WidgetReceiver.kt' \
             --exclude='uhabits-android/src/main/java/org/isoron/uhabits/intents/IntentFactory.kt' \
+            --exclude='uhabits-android/src/main/java/org/isoron/uhabits/activities/habits/list/views/Header.kt' \
+            --exclude='uhabits-android/src/main/java/org/isoron/uhabits/utils/PersianCalendar.kt' \
+            --exclude='uhabits-android/src/test/java/org/isoron/uhabits/utils/PersianCalendarTest.kt' \
             /tmp/uhabits/ ./
           test -f gradlew
           test -d uhabits-android
