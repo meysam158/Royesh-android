@@ -1,5 +1,7 @@
 package org.isoron.uhabits.activities.common.dialogs
 
+import org.isoron.uhabits.utils.toLatinNumber
+import java.util.Locale
 import android.app.Dialog
 import android.content.DialogInterface
 import android.os.Bundle
@@ -57,7 +59,7 @@ class NumberDialog : AppCompatDialogFragment() {
         view.value.setText(
             when {
                 originalValue < 0.01 -> "0"
-                else -> DecimalFormat("#.##").format(originalValue)
+                else -> DecimalFormat("#.##", DecimalFormatSymbols(Locale.US)).format(originalValue)
             }
         )
         view.value.setOnKeyListener { _, keyCode, event ->
@@ -71,12 +73,12 @@ class NumberDialog : AppCompatDialogFragment() {
             save()
         }
         view.skipBtnNumber.setOnClickListener {
-            view.value.setText(DecimalFormat("#.###").format((Entry.SKIP.toDouble() / 1000)))
+            view.value.setText(DecimalFormat("#.###", DecimalFormatSymbols(Locale.US)).format((Entry.SKIP.toDouble() / 1000)))
             save()
         }
 
         view.unknownBtnNumber.setOnClickListener {
-            view.value.setText(DecimalFormat("#.###").format((Entry.UNKNOWN.toDouble() / 1000)))
+            view.value.setText(DecimalFormat("#.###", DecimalFormatSymbols(Locale.US)).format((Entry.UNKNOWN.toDouble() / 1000)))
             save()
         }
 
@@ -107,7 +109,7 @@ class NumberDialog : AppCompatDialogFragment() {
 
     private fun fixDecimalSeparator(view: CheckmarkPopupBinding) {
         // https://stackoverflow.com/a/34256139
-        val separator = DecimalFormatSymbols.getInstance().decimalSeparator
+        val separator = DecimalFormatSymbols.getInstance(Locale.US).decimalSeparator
         view.value.keyListener = DigitsKeyListener.getInstance("0123456789$separator")
 
         // https://github.com/flutter/flutter/issues/61175
@@ -124,10 +126,10 @@ class NumberDialog : AppCompatDialogFragment() {
         dismissedViaSaveAction = true
         var value = originalValue
         try {
-            val numberFormat = NumberFormat.getInstance()
+            val numberFormat = NumberFormat.getInstance(Locale.US)
             val valueStr = view.value.text.toString()
             value = if (valueStr.isNotEmpty()) {
-                numberFormat.parse(valueStr)!!.toDouble()
+                numberFormat.parse(valueStr.toLatinNumber())!!.toDouble()
             } else {
                 Entry.UNKNOWN.toDouble() / 1000
             }

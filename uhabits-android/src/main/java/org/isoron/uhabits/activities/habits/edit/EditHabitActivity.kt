@@ -19,6 +19,9 @@
 
 package org.isoron.uhabits.activities.habits.edit
 
+import org.isoron.uhabits.utils.toLatinNumber
+import org.isoron.uhabits.utils.AppLocale
+import android.content.Context
 import android.annotation.SuppressLint
 import android.content.res.ColorStateList
 import android.content.res.Resources
@@ -70,6 +73,10 @@ fun formatFrequency(freqNum: Int, freqDen: Int, resources: Resources) = when {
 }
 
 class EditHabitActivity : AppCompatActivity() {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocale.wrap(newBase))
+    }
+
 
     private lateinit var themeSwitcher: AndroidThemeSwitcher
     private lateinit var binding: ActivityEditHabitBinding
@@ -284,7 +291,7 @@ class EditHabitActivity : AppCompatActivity() {
 
         habit.frequency = Frequency(freqNum, freqDen)
         if (habitType == HabitType.NUMERICAL) {
-            habit.targetValue = binding.targetInput.text.toString().toDouble()
+            habit.targetValue = binding.targetInput.text.toString().toLatinNumber().toDouble()
             habit.targetType = targetType
             habit.unit = binding.unitInput.text.trim().toString()
         }

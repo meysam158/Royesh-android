@@ -19,6 +19,7 @@
 
 package org.isoron.uhabits.activities.habits.list.views
 
+import org.isoron.uhabits.utils.AppFonts
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.content.Context
@@ -51,7 +52,7 @@ class HintView(
 
         val hintTitle = TextView(context).apply {
             setTextColor(WHITE)
-            setTypeface(null, Typeface.BOLD)
+            typeface = AppFonts.bold(context)
             text = resources.getString(R.string.hint_title)
         }
 

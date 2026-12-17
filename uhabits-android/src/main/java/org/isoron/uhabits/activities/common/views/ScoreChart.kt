@@ -18,6 +18,7 @@
  */
 package org.isoron.uhabits.activities.common.views
 
+import org.isoron.uhabits.utils.AppFonts
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -336,6 +337,7 @@ class ScoreChart : ScrollableChart {
 
     private fun initPaints() {
         pText = Paint()
+        pText!!.typeface = AppFonts.regular(context)
         pText!!.isAntiAlias = true
         pGraph = Paint()
         pGraph!!.textAlign = Paint.Align.CENTER

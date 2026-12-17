@@ -18,6 +18,7 @@
  */
 package org.isoron.uhabits.activities.common.views
 
+import org.isoron.uhabits.utils.AppFonts
 import org.isoron.uhabits.utils.PersianCalendar
 import android.content.Context
 import android.graphics.Canvas
@@ -110,6 +111,7 @@ class FrequencyChart : ScrollableChart {
 
     private fun initPaints() {
         pText = Paint()
+        pText!!.typeface = AppFonts.regular(context)
         pText!!.isAntiAlias = true
         pGraph = Paint()
         pGraph!!.textAlign = Paint.Align.CENTER

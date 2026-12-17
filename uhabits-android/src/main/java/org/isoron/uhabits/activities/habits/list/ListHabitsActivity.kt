@@ -19,6 +19,8 @@
 
 package org.isoron.uhabits.activities.habits.list
 
+import org.isoron.uhabits.utils.AppLocale
+import android.content.Context
 import android.Manifest.permission.POST_NOTIFICATIONS
 import android.content.Intent
 import android.content.pm.PackageManager.PERMISSION_GRANTED
@@ -48,6 +50,10 @@ import org.isoron.uhabits.utils.dismissCurrentDialog
 import org.isoron.uhabits.utils.restartWithFade
 
 class ListHabitsActivity : AppCompatActivity(), Preferences.Listener {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocale.wrap(newBase))
+    }
+
 
     var pureBlack: Boolean = false
     lateinit var appComponent: HabitsApplicationComponent

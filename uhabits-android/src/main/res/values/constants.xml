@@ -78,12 +78,12 @@
     </string-array>
 
     <string-array name="widget_opacity_entries">
-        <item>100%</item>
-        <item>80%</item>
-        <item>60%</item>
-        <item>40%</item>
-        <item>20%</item>
-        <item>0%</item>
+        <item>۱۰۰٪</item>
+        <item>۸۰٪</item>
+        <item>۶۰٪</item>
+        <item>۴۰٪</item>
+        <item>۲۰٪</item>
+        <item>۰٪</item>
     </string-array>
 
     <string-array name="widget_opacity_values">
