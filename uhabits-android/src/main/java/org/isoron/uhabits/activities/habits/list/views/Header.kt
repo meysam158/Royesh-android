@@ -149,7 +149,13 @@ class HeaderView(
 
                 val date = today.minus(index + dataOffset)
                 val dayOfWeek = dateFormatter.shortWeekdayName(date).uppercase()
-                val dayOfMonth = date.day.toString()
+                val dayOfMonth = if (Locale.getDefault().language == "fa") {
+                    val jalaliDay = org.isoron.uhabits.utils.PersianCalendar
+                        .fromGregorian(date.year, date.month, date.day).day
+                    org.isoron.uhabits.utils.PersianCalendar.run { jalaliDay.toPersianDigits() }
+                } else {
+                    date.day.toString()
+                }
                 val y1 = rect.centerY() - 0.25 * em
                 val y2 = rect.centerY() + 1.25 * em
                 canvas.drawText(dayOfWeek, rect.centerX(), y1.toFloat(), paint)
