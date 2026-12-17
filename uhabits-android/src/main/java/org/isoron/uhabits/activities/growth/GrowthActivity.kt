@@ -118,7 +118,11 @@ class GrowthActivity : AppCompatActivity() {
         val challengePrefs = getSharedPreferences("ro_yesh_growth", MODE_PRIVATE)
         val savedStartDay = challengePrefs.getInt("challenge_start_day", today.daysSince2000)
         val challengeStart = if (savedStartDay <= today.daysSince2000) LocalDate(savedStartDay) else today
-        val challengeDuration = challengePrefs.getInt("challenge_duration", 7).coerceIn(7, 14, 30)
+        val challengeDuration = when (challengePrefs.getInt("challenge_duration", 7)) {
+            14 -> 14
+            30 -> 30
+            else -> 7
+        }
         val elapsedDays = challengeStart.daysUntil(today).coerceAtLeast(0)
         val daysInChallenge = (elapsedDays + 1).coerceAtMost(challengeDuration)
         val activeDays = (0 until daysInChallenge).count { offset ->
