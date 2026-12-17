@@ -55,7 +55,7 @@ class GrowthActivity : AppCompatActivity() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(18), dp(12), dp(18), dp(24))
-            setBackgroundColor(resolveColor(android.R.attr.colorBackground, cream))
+            setBackgroundColor(screenBackground())
             layoutDirection = View.LAYOUT_DIRECTION_RTL
         }
         val scroll = ScrollView(this).apply { addView(root) }
@@ -214,6 +214,8 @@ class GrowthActivity : AppCompatActivity() {
                 val input = android.widget.EditText(this@GrowthActivity).apply {
                     setText(journalPrefs.getString(journalKey, ""))
                     hint = "چند خط درباره امروز..."
+                    setTextColor(primaryText())
+                    setHintTextColor(mutedText())
                     minLines = 3
                     gravity = Gravity.TOP or Gravity.RIGHT
                 }
@@ -328,13 +330,13 @@ class GrowthActivity : AppCompatActivity() {
     }
     private fun statCard(title: String, value: String) = card().apply {
         gravity = Gravity.CENTER
-        addView(label(value, 23, true, green))
+        addView(label(value, 23, true, accentText()))
         addView(label(title, 11, false, mutedText()))
     }
     private fun card() = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         setPadding(dp(15), dp(15), dp(15), dp(15))
-        background = rounded(resolveColor(android.R.attr.colorBackground, cream), 18, true)
+        background = rounded(cardBackground(), 18, true)
     }
     private fun label(value: String, size: Int, bold: Boolean, color: Int) = TextView(this).apply {
         text = value
@@ -350,8 +352,12 @@ class GrowthActivity : AppCompatActivity() {
         cornerRadius = dp(radius).toFloat()
         if (stroke) setStroke(dp(1), if (isNight()) 0xFF454545.toInt() else 0xFFE5E1D8.toInt())
     }
-    private fun primaryText() = resolveColor(android.R.attr.textColorPrimary, Color.BLACK)
-    private fun mutedText() = resolveColor(android.R.attr.textColorSecondary, 0xFF666666.toInt())
+    // Explicit day/night colors avoid theme attributes resolving to black on dark surfaces.
+    private fun screenBackground() = if (isNight()) Color.rgb(19, 25, 22) else cream
+    private fun cardBackground() = if (isNight()) Color.rgb(37, 46, 41) else cream
+    private fun primaryText() = if (isNight()) Color.rgb(245, 247, 243) else Color.rgb(35, 43, 38)
+    private fun mutedText() = if (isNight()) Color.rgb(197, 207, 199) else Color.rgb(99, 107, 101)
+    private fun accentText() = if (isNight()) Color.rgb(174, 222, 187) else green
     private fun resolveColor(attribute: Int, fallback: Int): Int {
         val value = TypedValue()
         return if (theme.resolveAttribute(attribute, value, true)) {
