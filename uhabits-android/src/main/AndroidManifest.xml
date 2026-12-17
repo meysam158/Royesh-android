@@ -35,6 +35,12 @@
         android:theme="@style/AppBaseTheme">
 
         <activity
+            android:name=".activities.growth.GrowthActivity"
+            android:exported="false"
+            android:parentActivityName=".activities.habits.list.ListHabitsActivity"
+            android:label="@string/growth_title" />
+
+        <activity
             android:name=".activities.habits.edit.EditHabitActivity"
             android:exported="true">
             <meta-data
