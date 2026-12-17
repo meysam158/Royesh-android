@@ -37,6 +37,7 @@ jobs:
             --exclude='.github/workflows/royesh-upstream-sync.yml' \
             --exclude='uhabits-android/build.gradle.kts' \
             --exclude='uhabits-android/src/main/AndroidManifest.xml' \
+            --exclude='uhabits-android/src/main/java/org/isoron/uhabits/HabitsApplication.kt' \
             --exclude='uhabits-android/src/main/res/values/strings.xml' \
             --exclude='uhabits-android/src/main/res/values-fa-rIR/strings.xml' \
             --exclude='uhabits-android/src/main/res/values/colors.xml' \
