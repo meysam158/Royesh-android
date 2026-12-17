@@ -18,9 +18,9 @@
   ~ with this program. If not, see <http://www.gnu.org/licenses/>.
   -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="app_name">رویش</string>
+    <string name="app_name">وخت</string>
     <string name="growth_title">مرکز رشد من</string>
-    <string name="main_activity_title">رویش</string>
+    <string name="main_activity_title">وخت</string>
     <string name="title_activity_show_habit" translatable="false"/>
     <string name="action_settings">تنظیمات</string>
     <string name="edit">ویرایش</string>
@@ -62,7 +62,7 @@
     <string name="check">تیک زدن</string>
     <string name="snooze">بعداً </string>
     <string name="intro_title_1">خوش آمدید</string>
-    <string name="intro_description_1">رویش همراه شماست تا عادت‌های کوچک و ماندگار بسازید و هر روز یک قدم بهتر شوید.</string>
+    <string name="intro_description_1">وخت همراه شماست تا عادت‌های کوچک و ماندگار بسازید و هر روز یک قدم بهتر شوید.</string>
     <string name="intro_title_2">عادت‌های خودت را بساز</string>
     <string name="intro_description_2">برای هر عادت برنامه دلخواهت را تعیین کن و پس از انجام، آن را ثبت کن.</string>
     <string name="intro_title_4">رشدت را ببین</string>
@@ -215,7 +215,7 @@
     <string name="pref_skip_title">فعال کردن پریدن از روزها</string>
     <string name="pref_skip_description">دو بار تپ کنید تا به جای تیک زدن، از آن روز بپرید. پریدن از یک روز، امتیاز شما را دست‌نخورده نگه‌می‌دارد و استمرار عادت را خراب نمی‌کند.</string>
     <string name="pref_unknown_title">نمایش علامت سوال برای مواردی که دیتایی وجود ندارد</string>
-    <string name="pref_unknown_description">روزهایی که دیتا ندارند و آن‌هایی که از رویشان پریده‌اید را متفاوت نشان می‌دهد. برای پریدن از روی یک روز، دو بار روی آن تپ کنید.</string>
+    <string name="pref_unknown_description">روزهایی که دیتا ندارند و آن‌هایی که از روی آن‌ها پریده‌اید را متفاوت نشان می‌دهد. برای پریدن از روی یک روز، دو بار روی آن تپ کنید.</string>
     <string name="you_are_now_a_developer">شما اکنون یک توسعه‌دهنده هستید</string>
     <string name="activity_not_found">هیچ برنامه‌ای برای انجام این کار یافت نشد.</string>
     <string name="pref_midnight_delay_title">تمدید کردن روز تا چند ساعت بعد از نیمه‌شب</string>
@@ -245,5 +245,5 @@
     <string name="dev_sync_key">کلید همگام‌سازی</string>
     <string name="dev_encryption_key">کلید رمزنگاری</string>
     <string name="widget_draw_error">خطا در نمایش ابزارک</string>
-    <string name="help_body">افزودن عادت: دکمهٔ + بالای صفحهٔ اصلی را بزنید.\n\nثبت انجام عادت: روی خانهٔ همان روز انگشتتان را نگه دارید. از تنظیمات می‌توانید ثبت با یک لمس را فعال کنید.\n\nجابجایی عادت‌ها: نام عادت را نگه دارید و بکشید.\n\nدیدن آمار: روی نام عادت بزنید.\n\nیادآوری: هنگام ساخت یا ویرایش عادت، ساعت یادآوری را انتخاب کنید و اجازهٔ اعلان را بدهید.\n\nاعلان نمی‌آید؟ در تنظیمات گوشی، اجازهٔ اعلان و «آلارم و یادآوری» را برای رویش روشن کنید و محدودیت باتری را بردارید.\n\nپشتیبان‌گیری: در تنظیمات، «پشتیبان‌گیری کامل» را بزنید. بازیابی از «وارد کردن دیتا» انجام می‌شود.</string>
+    <string name="help_body">افزودن عادت: دکمهٔ + بالای صفحهٔ اصلی را بزنید.\n\nثبت انجام عادت: روی خانهٔ همان روز انگشتتان را نگه دارید. از تنظیمات می‌توانید ثبت با یک لمس را فعال کنید.\n\nجابجایی عادت‌ها: نام عادت را نگه دارید و بکشید.\n\nدیدن آمار: روی نام عادت بزنید.\n\nیادآوری: هنگام ساخت یا ویرایش عادت، ساعت یادآوری را انتخاب کنید و اجازهٔ اعلان را بدهید.\n\nاعلان نمی‌آید؟ در تنظیمات گوشی، اجازهٔ اعلان و «آلارم و یادآوری» را برای وخت روشن کنید و محدودیت باتری را بردارید.\n\nپشتیبان‌گیری: در تنظیمات، «پشتیبان‌گیری کامل» را بزنید. بازیابی از «وارد کردن دیتا» انجام می‌شود.</string>
 </resources>

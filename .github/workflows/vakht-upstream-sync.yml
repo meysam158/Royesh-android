@@ -1,4 +1,4 @@
-name: Royesh Android quality gates
+name: Vakht Android quality gates
 
 on:
   workflow_dispatch:
@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: royesh-validation-${{ github.ref }}
+  group: vakht-validation-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Checkout Royesh
+      - name: Checkout Vakht
         uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -51,7 +51,7 @@ jobs:
         if: always() && hashFiles('uhabits-android/build/outputs/apk/debug/*.apk') != ''
         uses: actions/upload-artifact@v4
         with:
-          name: royesh-debug-apk
+          name: vakht-debug-apk
           path: uhabits-android/build/outputs/apk/debug/*.apk
           if-no-files-found: warn
           retention-days: 14
@@ -60,7 +60,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: royesh-validation-reports
+          name: vakht-validation-reports
           path: |
             **/build/reports/lint-results-*.html
             **/build/reports/tests/
