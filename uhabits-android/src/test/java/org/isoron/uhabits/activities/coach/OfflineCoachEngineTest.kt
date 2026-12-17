@@ -25,10 +25,16 @@ class OfflineCoachEngineTest {
     }
 
     @Test
-    fun partialProgressUsesClampedSnapshotValues() {
-        val answer = engine.reply("وضعیتم چطور است؟", CoachSnapshot(3, 8, 9))
-        assertTrue(answer.contains("3 مورد از 3"))
+    fun partialProgressClampsRecentActivityToSevenDays() {
+        val answer = engine.reply("وضعیتم چطور است؟", CoachSnapshot(4, 3, 9))
+        assertTrue(answer.contains("3 مورد از 4"))
         assertTrue(answer.contains("7 روز"))
+    }
+
+    @Test
+    fun completionCountCannotExceedActiveHabits() {
+        val answer = engine.reply("وضعیتم چطور است؟", CoachSnapshot(3, 8))
+        assertTrue(answer.contains("هر 3 عادت"))
     }
 
     @Test
