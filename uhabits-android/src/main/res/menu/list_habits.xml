@@ -85,6 +85,12 @@
         </item>
 
         <item
+            android:id="@+id/actionGrowth"
+            android:orderInCategory="40"
+            android:title="@string/growth_title"
+            app:showAsAction="never" />
+
+        <item
             android:id="@+id/actionToggleNightMode"
             android:checkable="true"
             android:enabled="true"
