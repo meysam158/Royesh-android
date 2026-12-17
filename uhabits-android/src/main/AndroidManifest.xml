@@ -38,13 +38,13 @@
             android:name=".activities.monetization.MonetizationActivity"
             android:exported="false"
             android:parentActivityName=".activities.growth.GrowthActivity"
-            android:label="رویش VIP" />
+            android:label="وخت VIP" />
 
         <activity
             android:name=".activities.coach.CoachActivity"
             android:exported="false"
             android:parentActivityName=".activities.growth.GrowthActivity"
-            android:label="مربی رشد رویش" />
+            android:label="مربی هوشمند وخت" />
 
         <activity
             android:name=".activities.growth.GrowthActivity"
