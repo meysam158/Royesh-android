@@ -101,6 +101,65 @@ class GrowthActivity : AppCompatActivity() {
         root.addView(levelCard)
 
         root.addView(space(14))
+        val coachCard = card()
+        coachCard.addView(label("راهنمای رشد امروز", 19, true, primaryText()))
+        val coachMessage = when {
+            habits.isEmpty() -> "برای شروع، فقط یک عادت کوچک و قابل انجام تعریف کن."
+            completedToday == habits.size -> "امروز همه عادت‌هایت را انجام داده‌ای. فردا هم با یک قدم کوچک ادامه بده."
+            completedToday == 0 -> "لازم نیست همه‌چیز را یک‌باره جبران کنی. ساده‌ترین عادت را انتخاب و از همان شروع کن."
+            else -> "تا اینجا " + completedToday + " عادت را انجام داده‌ای. روی یک مورد باقی‌مانده تمرکز کن."
+        }
+        coachCard.addView(label(coachMessage, 14, false, mutedText()))
+        root.addView(coachCard)
+
+        root.addView(space(14))
+        val challengeCard = card()
+        val activeDays = (0 until 7).count { offset ->
+            val date = today.plus(-offset)
+            habits.any { it.isCompletedOn(date) }
+        }
+        challengeCard.addView(label("چالش استمرار ۷ روزه", 19, true, primaryText()))
+        challengeCard.addView(label(activeDays.toString() + " روز از ۷ روز اخیر حداقل یک قدم برداشته‌ای.", 13, false, mutedText()))
+        val challengeProgress = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
+            max = 7
+            progress = activeDays
+            progressTintList = android.content.res.ColorStateList.valueOf(orange)
+        }
+        challengeCard.addView(challengeProgress, LinearLayout.LayoutParams(-1, dp(8)).apply { topMargin = dp(10) })
+        root.addView(challengeCard)
+
+        root.addView(space(14))
+        val journalCard = card()
+        journalCard.addView(label("یادداشت روزانه", 19, true, primaryText()))
+        val journalPrefs = getSharedPreferences("ro_yesh_growth", MODE_PRIVATE)
+        val journalKey = "journal_" + today.unixTime
+        val journalPreview = label(journalPrefs.getString(journalKey, "امروز چه چیزی خوب پیش رفت؟") ?: "", 13, false, mutedText())
+        journalCard.addView(journalPreview)
+        val journalButton = Button(this).apply {
+            text = "ثبت یا ویرایش یادداشت"
+            setOnClickListener {
+                val input = android.widget.EditText(this@GrowthActivity).apply {
+                    setText(journalPrefs.getString(journalKey, ""))
+                    hint = "چند خط درباره امروز..."
+                    minLines = 3
+                    gravity = Gravity.TOP or Gravity.RIGHT
+                }
+                AlertDialog.Builder(this@GrowthActivity)
+                    .setTitle("یادداشت امروز")
+                    .setView(input)
+                    .setPositiveButton("ذخیره") { _, _ ->
+                        val note = input.text.toString().trim()
+                        journalPrefs.edit().putString(journalKey, note).apply()
+                        journalPreview.text = if (note.isBlank()) "هنوز یادداشتی ثبت نکرده‌ای." else note
+                    }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+            }
+        }
+        journalCard.addView(journalButton, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(8) })
+        root.addView(journalCard)
+
+        root.addView(space(14))
         val focusCard = card()
         focusCard.addView(label("⏱ تمرکز و کار عمیق", 19, true, primaryText()))
         focusCard.addView(label("یک بازه را فقط به یک کار اختصاص بده. زمان‌سنج هنگام بازبودن این صفحه فعال می‌ماند.", 13, false, mutedText()))
