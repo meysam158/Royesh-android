@@ -209,8 +209,7 @@ class ListHabitsScreen(
     }
 
     override fun showFAQScreen() {
-        val intent = intentFactory.viewFAQ(activity)
-        activity.startActivity(intent)
+        org.isoron.uhabits.utils.showHelpDialog(activity)
     }
 
     override fun showHabitScreen(habitId: Long) {
