@@ -35,6 +35,12 @@
         android:theme="@style/AppBaseTheme">
 
         <activity
+            android:name=".activities.coach.CoachActivity"
+            android:exported="false"
+            android:parentActivityName=".activities.growth.GrowthActivity"
+            android:label="مربی رشد رویش" />
+
+        <activity
             android:name=".activities.growth.GrowthActivity"
             android:exported="false"
             android:parentActivityName=".activities.habits.list.ListHabitsActivity"
