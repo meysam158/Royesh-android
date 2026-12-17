@@ -220,4 +220,21 @@
     <string name="pref_midnight_delay_description">تا ساعت ۳ نیمه‌شب برای نمایش یک روز جدید صبر می‌کند. اگر معمولاً بعد از نیمه‌شب می‌خوابید، برای شما می‌تواند مفید باشد. نیازمند راه‌اندازی مجدد برنامه است.</string>
     <string name="select_public_backup_folder">انتخاب پوشهٔ پشتیبان‌گیری عمومی</string>
     <string name="no_public_backup_folder_selected">هیچ پوشه‌ای انتخاب نشده است</string>
+
+    <string name="categorize">دسته‌بندی</string>
+    <string name="checkmark_stack_widget" formatted="false">ابزارک نشانگر انجام عادت</string>
+    <string name="frequency_stack_widget" formatted="false">ابزارک تناوب عادت</string>
+    <string name="score_stack_widget" formatted="false">ابزارک امتیاز عادت</string>
+    <string name="history_stack_widget" formatted="false">ابزارک تاریخچه</string>
+    <string name="streaks_stack_widget" formatted="false">ابزارک استمرار</string>
+    <string name="search">جست‌وجو</string>
+    <string name="category">دسته‌بندی</string>
+    <string name="skip_day">رد کردن</string>
+    <string name="pref_animations_title">غیرفعال کردن پویانمایی‌ها</string>
+    <string name="pref_animations_description">نمایش پویانمایی جشن پس از ثبت انجام عادت غیرفعال شود.</string>
+    <string-array name="hints">
+        <item>@string/hint_drag</item>
+        <item>@string/hint_landscape</item>
+    </string-array>
+
 </resources>
