@@ -93,7 +93,7 @@ class GrowthActivity : AppCompatActivity() {
         levelCard.addView(label("هر ثبت موفق ۱۰ امتیاز رشد دارد. امتیاز از سوابق واقعی ۳۰ روز اخیر محاسبه می‌شود.", 13, false, mutedText()))
         val levelBar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
             max = 100
-            progress = levelProgress
+            this.progress = levelProgress
             progressTintList = android.content.res.ColorStateList.valueOf(green)
         }
         levelCard.addView(levelBar, LinearLayout.LayoutParams(-1, dp(8)).apply { topMargin = dp(10) })
@@ -122,7 +122,7 @@ class GrowthActivity : AppCompatActivity() {
         challengeCard.addView(label(activeDays.toString() + " روز از ۷ روز اخیر حداقل یک قدم برداشته‌ای.", 13, false, mutedText()))
         val challengeProgress = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
             max = 7
-            progress = activeDays
+            this.progress = activeDays
             progressTintList = android.content.res.ColorStateList.valueOf(orange)
         }
         challengeCard.addView(challengeProgress, LinearLayout.LayoutParams(-1, dp(8)).apply { topMargin = dp(10) })
@@ -187,7 +187,7 @@ class GrowthActivity : AppCompatActivity() {
             row.addView(label(if (offset == 0) "امروز" else "روز " + (7 - offset), 13, true, mutedText()), LinearLayout.LayoutParams(dp(54), -2))
             val bar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
                 max = habits.size.coerceAtLeast(1)
-                progress = count
+                this.progress = count
                 progressTintList = android.content.res.ColorStateList.valueOf(if (offset == 0) orange else green)
                 progressBackgroundTintList = android.content.res.ColorStateList.valueOf(0x22777777)
             }
