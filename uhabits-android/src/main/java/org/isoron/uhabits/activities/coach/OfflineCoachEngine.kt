@@ -1,7 +1,7 @@
 package org.isoron.uhabits.activities.coach
 
 /**
- * Deterministic, fully offline expert guide for Vakht.
+ * Deterministic, fully offline expert guide for Royesh.
  *
  * Not a language model: it matches the question to a topic (workout scheduling, work sessions,
  * habit psychology, ...) and answers with practical Persian guidance, adapted to the user's real
@@ -53,11 +53,12 @@ class OfflineCoachEngine {
             has("شکست", "ترک شد", "نشد", "زنجیره", "یک روز نکردم", "رها کردم", "جا انداختم") -> Topic.RELAPSE
             has("خواب", "بیدار", "دیر میخوابم") -> Topic.SLEEP
             has("صبح") -> Topic.MORNING
-            has("شب", "عصر", "قبل از خواب") -> Topic.EVENING
+            Regex("(^| )(شب|عصر)( |$)").containsMatchIn(t) || has("قبل از خواب") -> Topic.EVENING
             has("استرس", "اضطراب", "فشار", "آرامش") -> Topic.STRESS
             has("زنجیره عادت", "ترکیب", "بعد از", "قلاب") -> Topic.STACKING
+            has("وضعیت", "پیشرفت") -> Topic.STATUS
             has("برنامه", "از کجا شروع", "شروع", "عادت جدید", "چطور") -> Topic.START
-            has("وضعیت", "امروز", "چند", "پیشرفت") -> Topic.STATUS
+            has("امروز", "چند") -> Topic.STATUS
             else -> null
         }
     }
