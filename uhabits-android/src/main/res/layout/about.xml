@@ -40,7 +40,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="وخت | VAKHT"
+                    android:text="رویش"
                     android:textColor="?aboutScreenColor"
                     android:textSize="25sp"
                     android:textStyle="bold" />
@@ -50,7 +50,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="5dp"
                     android:gravity="center"
-                    android:text="وقتِ زندگی، دستِ توست"
+                    android:text="هر روز، یک قدم به سوی رشد"
                     android:textColor="?aboutScreenColor"
                     android:textSize="15sp" />
 
@@ -65,8 +65,8 @@
             </LinearLayout>
 
             <LinearLayout style="@style/Card" android:orientation="vertical">
-                <TextView style="@style/CardHeader" android:text="وخت چیست؟" android:textColor="?aboutScreenColor" />
-                <TextView style="@style/About.Item" android:text="وخت یک همراه فارسی‌زبان برای مدیریت زمان، برنامه‌ریزی روزانه و ساختن عادت‌های پایدار است. کمک می‌کند کارهای مهم را روشن‌تر ببینی، برایشان زمان تعیین کنی و روند پیشرفتت را قدم‌به‌قدم دنبال کنی." />
+                <TextView style="@style/CardHeader" android:text="رویش چیست؟" android:textColor="?aboutScreenColor" />
+                <TextView style="@style/About.Item" android:text="رویش همراهی برای ساختن عادت‌های خوب و رشد پیوسته است. با رویش می‌توانی هدف‌های کوچک و معنادار تعریف کنی، انجام عادت‌هایت را ثبت کنی و مسیر پیشرفتت را در گذر زمان ببینی." />
             </LinearLayout>
 
             <LinearLayout style="@style/Card" android:orientation="vertical">
@@ -75,7 +75,7 @@
             </LinearLayout>
 
             <LinearLayout style="@style/Card" android:orientation="vertical">
-                <TextView style="@style/CardHeader" android:text="اصول وخت" android:textColor="?aboutScreenColor" />
+                <TextView style="@style/CardHeader" android:text="اصول رویش" android:textColor="?aboutScreenColor" />
                 <TextView style="@style/About.Item" android:text="سادگی در استفاده، احترام به حریم خصوصی، شفافیت در امکانات و درآمدزایی، و اولویت دادن به اطلاعات و زمان کاربر." />
             </LinearLayout>
 
@@ -86,7 +86,7 @@
 
             <LinearLayout style="@style/Card" android:orientation="vertical">
                 <TextView style="@style/CardHeader" android:text="درباره سازندگان" android:textColor="?aboutScreenColor" />
-                <TextView style="@style/About.Item" android:text="وخت با هدف ساخت یک ابزار کاربردی، فارسی و قابل اتکا برای مدیریت بهتر زمان و زندگی روزمره توسعه داده می‌شود. این برنامه به‌تدریج و بر اساس آزمون، بازبینی و بازخورد کاربران بهبود پیدا می‌کند." />
+                <TextView style="@style/About.Item" android:text="رویش با این باور ساخته می‌شود که تغییرهای ماندگار از قدم‌های کوچک و تکرارهای روزانه شکل می‌گیرند. هدف ما فراهم کردن ابزاری ساده، قابل اتکا و فارسی برای همراهی در این مسیر است. رویش با آزمون و بازخورد کاربران بهتر و کامل‌تر می‌شود." />
             </LinearLayout>
 
             <TextView
@@ -94,7 +94,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:padding="16dp"
-                android:text="وخت | VAKHT  •  وقتِ زندگی، دستِ توست"
+                android:text="رویش  •  هر روز، یک قدم به سوی رشد"
                 android:textColor="?aboutScreenColor"
                 android:textSize="12sp" />
         </LinearLayout>

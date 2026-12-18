@@ -145,7 +145,7 @@ class SettingsFragment : PreferenceFragmentCompat(), OnSharedPreferenceChangeLis
                 // to a source-code host as a substitute for a real store listing.
                 android.widget.Toast.makeText(
                     requireContext(),
-                    "صفحه رسمی وخت در فروشگاه هنوز منتشر نشده است.",
+                    "صفحه رسمی رویش در فروشگاه هنوز منتشر نشده است.",
                     android.widget.Toast.LENGTH_LONG
                 ).show()
                 return true

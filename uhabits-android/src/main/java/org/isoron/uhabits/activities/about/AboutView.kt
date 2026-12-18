@@ -1,7 +1,7 @@
 /*
  * Copyright (C) 2016-2025 Álinson Santos Xavier
  * This file is part of the upstream Loop Habit Tracker project.
- * Modified for VAKHT.
+ * Customized for Royesh.
  */
 package org.isoron.uhabits.activities.about
 
@@ -31,7 +31,7 @@ class AboutView(
         setupToolbar(
             toolbar = binding.toolbar,
             color = PaletteColor(11),
-            title = "درباره وخت",
+            title = "درباره رویش",
             theme = currentTheme()
         )
         binding.tvVersion.text = "نسخه ${BuildConfig.VERSION_NAME}"
