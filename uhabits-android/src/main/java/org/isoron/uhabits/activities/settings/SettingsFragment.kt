@@ -141,8 +141,13 @@ class SettingsFragment : PreferenceFragmentCompat(), OnSharedPreferenceChangeLis
                 return true
             }
             "rateApp" -> {
-                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.playStoreURL)))
-                activity?.startActivitySafely(intent)
+                // The app is not yet listed in a supported store. Never send users
+                // to a source-code host as a substitute for a real store listing.
+                android.widget.Toast.makeText(
+                    requireContext(),
+                    "صفحه رسمی وخت در فروشگاه هنوز منتشر نشده است.",
+                    android.widget.Toast.LENGTH_LONG
+                ).show()
                 return true
             }
             "publicBackupFolder" -> {
