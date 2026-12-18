@@ -82,7 +82,7 @@ class GrowthActivity : AppCompatActivity() {
 
         root.addView(space(12))
         val vipEntry = Button(this).apply {
-            text = "⭐ آشنایی با وخت VIP و امکانات حرفه‌ای"
+            text = "⭐ آشنایی با رویش VIP و امکانات حرفه‌ای"
             setOnClickListener {
                 startActivity(android.content.Intent(this@GrowthActivity, org.isoron.uhabits.activities.monetization.MonetizationActivity::class.java))
             }

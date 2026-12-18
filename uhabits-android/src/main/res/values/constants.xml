@@ -18,15 +18,15 @@
   ~ with this program. If not, see <http://www.gnu.org/licenses/>.
   -->
 <resources>
-    <string name="helpURL">https://github.com/meysam158/Vakht-android#readme</string>
+    <string name="helpURL">https://github.com/meysam158/Royesh-android#readme</string>
     <string name="playStoreURL">market://details?id=ir.royesh.app</string>
-    <string name="feedbackURL" formatted="false">https://github.com/meysam158/Vakht-android/issues</string>
-    <string name="privacyPolicyURL" formatted="false">https://github.com/meysam158/Vakht-android/blob/main/PRIVACY.md</string>
-    <string name="codeContributorsURL" formatted="false">https://github.com/meysam158/Vakht-android/graphs/contributors</string>
-    <string name="sourceCodeURL">https://github.com/meysam158/Vakht-android</string>
-    <string name="translateURL">https://github.com/meysam158/Vakht-android</string>
+    <string name="feedbackURL" formatted="false">https://github.com/meysam158/Royesh-android/issues</string>
+    <string name="privacyPolicyURL" formatted="false">https://github.com/meysam158/Royesh-android/blob/main/PRIVACY.md</string>
+    <string name="codeContributorsURL" formatted="false">https://github.com/meysam158/Royesh-android/graphs/contributors</string>
+    <string name="sourceCodeURL">https://github.com/meysam158/Royesh-android</string>
+    <string name="translateURL">https://github.com/meysam158/Royesh-android</string>
     <string name="bugReportTo"></string>
-    <string name="bugReportSubject">گزارش خطای وخت</string>
+    <string name="bugReportSubject">گزارش خطای رویش</string>
     <string name="syncBaseURL" formatted="false">https://sync.loophabits.org</string>
 
     <string-array name="snooze_picker_names">

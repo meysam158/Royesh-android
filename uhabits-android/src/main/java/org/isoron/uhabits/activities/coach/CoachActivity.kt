@@ -28,12 +28,12 @@ class CoachActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        title = "مربی رشد وخت"
+        title = "مربی رشد رویش"
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         buildScreen()
         restoreConversation()
         if (messages.childCount == 0) {
-            addMessage(false, "سلام! من مربی رشد وخت هستم. درباره عادت‌ها، استمرار و برنامه روزانه‌ات بپرس. گفت‌وگو در همین گوشی ذخیره می‌شود.")
+            addMessage(false, "سلام! من مربی رشد رویش هستم. درباره عادت‌ها، استمرار و برنامه روزانه‌ات بپرس. گفت‌وگو در همین گوشی ذخیره می‌شود.")
         }
     }
 

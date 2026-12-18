@@ -15,7 +15,7 @@ import androidx.appcompat.app.AppCompatActivity
 class MonetizationActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        title = "وخت VIP"
+        title = "رویش VIP"
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         render()
     }
@@ -34,11 +34,11 @@ class MonetizationActivity : AppCompatActivity() {
             setBackgroundColor(bg)
         }
         val scroll = ScrollView(this).apply { addView(content) }
-        content.addView(label("وخت VIP", 28, true, primary))
+        content.addView(label("رویش VIP", 28, true, primary))
         content.addView(label("ابزارهای حرفه‌ای برای ادامه مسیر رشدت", 14, false, secondary))
         content.addView(space(16))
         val hero = card(surface).apply { background = rounded(Color.rgb(38, 91, 65), 22) }
-        hero.addView(label("🌱 تجربه کامل‌تر وخت", 21, true, Color.WHITE))
+        hero.addView(label("🌱 تجربه کامل‌تر رویش", 21, true, Color.WHITE))
         hero.addView(label("نسخه رایگان برای عادت‌سازی روزانه همیشه در دسترس می‌ماند. VIP امکانات پیشرفته را اضافه می‌کند، نه اینکه مسیر اصلی را قفل کند.", 14, false, Color.WHITE))
         content.addView(hero)
         content.addView(space(14))
@@ -58,7 +58,7 @@ class MonetizationActivity : AppCompatActivity() {
         content.addView(space(14))
         val setup = card(surface)
         setup.addView(label("اتصال پرداخت در مرحله راه‌اندازی فروشگاه", 16, true, primary))
-        setup.addView(label("خرید واقعی پس از ثبت محصولات وخت در پنل کافه‌بازار و مایکت و افزودن کلید عمومی هر فروشگاه فعال می‌شود. هیچ دکمه یا تنظیم محلی، VIP جعلی ایجاد نمی‌کند.", 13, false, secondary))
+        setup.addView(label("خرید واقعی پس از ثبت محصولات رویش در پنل کافه‌بازار و مایکت و افزودن کلید عمومی هر فروشگاه فعال می‌شود. هیچ دکمه یا تنظیم محلی، VIP جعلی ایجاد نمی‌کند.", 13, false, secondary))
         content.addView(setup)
         content.addView(Button(this).apply {
             text = "خرید VIP پس از اتصال فروشگاه فعال می‌شود"
@@ -69,7 +69,7 @@ class MonetizationActivity : AppCompatActivity() {
             isEnabled = false
         }, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(8) })
         content.addView(space(16))
-        content.addView(label("تبلیغات وخت", 18, true, primary))
+        content.addView(label("تبلیغات رویش", 18, true, primary))
         content.addView(label("تبلیغ ویدیویی جایزه‌ای فقط با انتخاب خود کاربر نمایش داده خواهد شد. تبلیغ تمام‌صفحه هنگام ثبت عادت، یادداشت، تمرکز یا گفت‌وگو با مربی نمایش داده نمی‌شود. جایزه نیز فقط پس از تأیید موفق SDK تبلیغات ثبت می‌شود.", 13, false, secondary))
         setContentView(scroll)
     }
