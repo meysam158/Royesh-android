@@ -1,4 +1,4 @@
-name: Build Vakht APK
+name: Build Royesh APK
 on:
   workflow_dispatch:
   push:
@@ -22,5 +22,5 @@ jobs:
         run: ./gradlew :uhabits-android:assembleDebug --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: Vakht-debug-apk
+          name: Royesh-debug-apk
           path: uhabits-android/build/outputs/apk/debug/*.apk
