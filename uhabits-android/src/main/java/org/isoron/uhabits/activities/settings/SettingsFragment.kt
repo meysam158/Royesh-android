@@ -140,6 +140,10 @@ class SettingsFragment : PreferenceFragmentCompat(), OnSharedPreferenceChangeLis
                 org.isoron.uhabits.utils.showHelpDialog(requireContext())
                 return true
             }
+            "about" -> {
+                startActivity(Intent(requireContext(), org.isoron.uhabits.activities.about.AboutActivity::class.java))
+                return true
+            }
             "rateApp" -> {
                 // The app is not yet listed in a supported store. Never send users
                 // to a source-code host as a substitute for a real store listing.
